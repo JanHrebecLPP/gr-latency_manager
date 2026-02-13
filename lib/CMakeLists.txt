@@ -13,6 +13,7 @@ include(GrPlatform) #define LIB_SUFFIX
 list(APPEND latency_manager_sources
     tag_to_msg_impl.cc
     latency_manager_impl.cc
+    pdu_to_ts_stream_impl.cc
 )
 
 set(latency_manager_sources "${latency_manager_sources}" PARENT_SCOPE)

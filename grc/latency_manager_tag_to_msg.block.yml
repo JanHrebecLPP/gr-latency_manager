@@ -1,10 +1,18 @@
 id: latency_manager_tag_to_msg
 label: Tags to Message
 category: '[Stream Tag Tools]'
+flags: [ python, cpp ]
 
 templates:
   imports: import gnuradio.latency_manager as latency_manager
   make: latency_manager.tag_to_msg(${type.size}*${vlen}, ${name}, ${filter})
+
+cpp_templates:
+    packages: ['latency_manager']
+    includes: ['#include <gnuradio/latency_manager/tag_to_msg.h>']
+    declarations: 'latency_manager::tag_to_msg::sptr ${id};'
+    make: 'this->${id} = latency_manager::tag_to_msg::make(${type.size}*${vlen}, ${name}, ${filter});'
+    link: ['gnuradio-latency_manager']
 
 parameters:
 -   id: type

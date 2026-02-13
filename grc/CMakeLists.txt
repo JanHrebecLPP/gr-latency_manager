@@ -9,5 +9,6 @@
 install(FILES
     latency_manager_latency_manager.block.yml
     latency_manager_tag_to_msg.block.yml
+    latency_manager_pdu_to_ts_stream.block.yml
     DESTINATION share/gnuradio/grc/blocks
 )

@@ -11,5 +11,8 @@
 ########################################################################
 install(FILES
     api.h
+    latency_manager.h
+    tag_to_msg.h
+    pdu_to_ts_stream.h
     DESTINATION include/gnuradio/latency_manager
 )

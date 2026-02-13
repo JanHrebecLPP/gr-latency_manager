@@ -23,6 +23,7 @@ namespace py = pybind11;
 // BINDING_FUNCTION_PROTOTYPES(
 void bind_latency_manager(py::module& m);
 void bind_tag_to_msg(py::module& m);
+void bind_pdu_to_ts_stream(py::module& m);
 // ) END BINDING_FUNCTION_PROTOTYPES
 
 
@@ -53,5 +54,6 @@ PYBIND11_MODULE(latency_manager_python, m)
     // BINDING_FUNCTION_CALLS(
     bind_latency_manager(m);
     bind_tag_to_msg(m);
+    bind_pdu_to_ts_stream(m);
     // ) END BINDING_FUNCTION_CALLS
 }

@@ -31,6 +31,7 @@ include(GrPybind)
 list(APPEND latency_manager_python_files
     latency_manager_python.cc
     tag_to_msg_python.cc
+    pdu_to_ts_stream_python.cc
     python_bindings.cc)
 
 GR_PYBIND_MAKE_OOT(latency_manager

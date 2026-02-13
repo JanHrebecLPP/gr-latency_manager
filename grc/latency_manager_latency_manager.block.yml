@@ -1,6 +1,8 @@
 id: latency_manager_latency_manager
 label: Latency Manager
 category: '[Latency Manager]'
+flags: [ python, cpp ]
+
 
 parameters:
 - id: type
@@ -45,5 +47,11 @@ outputs:
 templates:
   imports: import gnuradio.latency_manager as latency_manager
   make: latency_manager.latency_manager(${max_tags_in_flight}, ${tag_interval}, ${type.size}*${vlen})
+
+cpp_templates:
+    includes: ['#include <gnuradio/latency_manager/latency_manager.h>']
+    declarations: 'latency_manager::latency_manager::sptr ${id};'
+    make: 'this->${id} = latency_manager::latency_manager::make(${max_tags_in_flight}, ${tag_interval}, ${type.size}*${vlen});'
+    link: ['gnuradio-latency_manager']
 
 file_format: 1
